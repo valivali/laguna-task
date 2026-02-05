@@ -21,7 +21,11 @@ export default defineConfig(({ mode }) => ({
       "@/components": path.resolve(__dirname, "./src/components"),
       "@/pages": path.resolve(__dirname, "./src/pages"),
       "@/hooks": path.resolve(__dirname, "./src/hooks"),
-      "@/contexts": path.resolve(__dirname, "./src/contexts")
+      "@/contexts": path.resolve(__dirname, "./src/contexts"),
+      "@/providers": path.resolve(__dirname, "./src/providers"),
+      "@/api": path.resolve(__dirname, "./src/api"),
+      "@/types": path.resolve(__dirname, "./src/types"),
+      "@/styles": path.resolve(__dirname, "./src/styles")
     }
   },
   define: {

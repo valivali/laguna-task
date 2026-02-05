@@ -1,235 +1,373 @@
-# React + TypeScript + Vite Boilerplate
+# Laguna Task - Job Processing System
 
-A production-ready boilerplate for React applications with TypeScript, featuring essential development tools and best practices.
+A full-stack job processing system with real-time updates built using modern web technologies. This application demonstrates a scalable architecture for managing asynchronous job processing with live status updates via WebSockets.
 
-## ✨ Features
+## 🚀 Tech Stack
 
-### Core Technologies
+### Backend
 
-- ⚡ **Vite 7** - Fast build tool and dev server
-- ⚛️ **React 19** - Latest React with new features
-- 🔷 **TypeScript 5.8** - Type safety and better developer experience
-- 🎨 **Sass** - Enhanced CSS with variables and mixins
-- 🧭 **React Router** - Client-side routing
+- **Node.js** with **TypeScript**
+- **Express.js** - REST API framework
+- **Prisma** - ORM with PostgreSQL adapter
+- **Socket.io** - Real-time bidirectional communication
+- **Clerk** - Authentication and user management
+- **Zod** - Schema validation
+- **Helmet** & **XSS-Clean** - Security middleware
 
-### Development Tools
+### Frontend
 
-- 🔍 **ESLint** - Code linting with TypeScript-aware rules and type checking
-- 💅 **Prettier** - Code formatting integrated with ESLint
-- 🧪 **Jest** - Testing framework with React Testing Library setup
-- 📦 **Bundle Analyzer** - Analyze bundle size and composition
-- 🪝 **lint-staged** - Pre-commit code quality checks
-
-### Developer Experience
-
-- 🛡️ **Error Boundaries** - Graceful error handling with user-friendly fallbacks
-- 📁 **Absolute Imports** - Clean import paths with `@/` aliases
-- 🔧 **Environment Variables** - Configurable app settings with example template
-- 📋 **TypeScript Project References** - Optimized build performance
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js 20.18.0+ (see `.nvmrc` file)
-- npm, yarn, or pnpm
-
-### Installation
-
-```bash
-# Clone the repository
-git clone <your-repo-url>
-cd your-project-name
-
-# Install dependencies
-npm install
-
-# Copy environment variables template
-cp env.example .env
-
-# Start development server
-npm run dev
-```
-
-## 📜 Available Scripts
-
-```bash
-# Development
-npm run dev              # Start development server
-npm run preview          # Preview production build
-
-# Building
-npm run build            # Build for production
-
-# Code Quality
-npm run lint             # Run ESLint with TypeScript type checking
-npm run lint:fix         # Fix ESLint errors automatically
-
-# Testing
-npm run test             # Run Jest tests
-```
-
-## 🔧 Configuration
-
-### Environment Variables
-
-The boilerplate includes an `env.example` file with common configuration options:
-
-```env
-# Application Configuration
-VITE_APP_TITLE=My App
-VITE_APP_VERSION=1.0.0
-
-# API Configuration
-VITE_API_BASE_URL=http://localhost:3001/api
-VITE_API_TIMEOUT=10000
-
-# Feature Flags
-VITE_ENABLE_ANALYTICS=false
-VITE_ENABLE_DEV_TOOLS=true
-```
-
-Copy this to `.env` and customize for your project.
-
-### Absolute Imports
-
-The project is configured with path aliases for cleaner imports:
-
-```typescript
-// Instead of relative imports
-import ErrorBoundary from "../../components/general/ErrorBoundary"
-
-// Use absolute imports
-import ErrorBoundary from "@/components/general/ErrorBoundary"
-```
-
-Available aliases:
-
-- `@/*` → `src/*`
-- `@/components/*` → `src/components/*`
-- `@/pages/*` → `src/pages/*`
-- `@/hooks/*` → `src/hooks/*`
-- `@/contexts/*` → `src/contexts/*`
-
-### ESLint Configuration
-
-The boilerplate includes a comprehensive ESLint setup with:
-
-- TypeScript-aware rules with type checking
-- React and React Hooks rules
-- Import sorting and unused import cleanup
-- Prettier integration for consistent formatting
-
-### Error Boundaries
-
-The boilerplate includes a production-ready error boundary component that:
-
-- Catches JavaScript errors in React components
-- Displays user-friendly error messages
-- Shows detailed error information in development
-- Provides a reload button for recovery
-
-## 🧪 Testing
-
-### Test Setup
-
-- Jest configured for TypeScript and React
-- React Testing Library for component testing
-- DOM mocking for browser APIs (IntersectionObserver, ResizeObserver, matchMedia)
-
-### Writing Tests
-
-```typescript
-import { render, screen } from "@testing-library/react"
-import { BrowserRouter } from "react-router-dom"
-import MyComponent from "./MyComponent"
-
-// Wrap components that use React Router
-const renderWithRouter = (component: React.ReactElement) => {
-  return render(<BrowserRouter>{component}</BrowserRouter>)
-}
-
-describe("MyComponent", () => {
-  it("renders correctly", () => {
-    renderWithRouter(<MyComponent />)
-    expect(screen.getByText("Hello world!")).toBeInTheDocument()
-  })
-})
-```
-
-## 🏗️ Building for Production
-
-```bash
-npm run build
-```
-
-The build artifacts will be stored in the `dist/` directory, optimized for production deployment.
+- **React 19** with **TypeScript**
+- **Vite** - Build tool and dev server
+- **React Router** - Client-side routing
+- **TanStack Query (React Query)** - Data fetching and caching
+- **Socket.io Client** - Real-time updates
+- **React Hook Form** - Form management
+- **React Hot Toast** - Toast notifications
+- **SCSS Modules** - Component-scoped styling
 
 ## 📁 Project Structure
 
 ```
-src/
-├── components/
-│   ├── general/        # Reusable UI components (ErrorBoundary)
-│   └── layout/         # Layout-specific components
-├── contexts/           # React context providers
-├── hooks/              # Custom React hooks
-├── pages/              # Page-level components
-├── App.tsx             # Main app component with routing
-├── main.tsx            # Application entry point
-└── setupTests.ts       # Jest test configuration
+laguna-task/
+├── backend/
+│   ├── prisma/
+│   │   ├── migrations/          # Database migrations
+│   │   └── schema.prisma        # Database schema definition
+│   └── src/
+│       ├── config/              # Environment configuration
+│       ├── controllers/         # Request handlers
+│       ├── dto/                 # Data Transfer Objects
+│       ├── lib/                 # Shared utilities (Prisma, Socket.io)
+│       ├── middlewares/         # Auth and other middleware
+│       ├── routes/              # API route definitions
+│       ├── services/            # Business logic
+│       └── index.ts             # Application entry point
+│
+└── frontend/
+    └── src/
+        ├── api/                 # API client functions
+        ├── components/
+        │   ├── general/         # Reusable components
+        │   ├── jobs/            # Job-specific components
+        │   └── UI/              # UI component library
+        ├── hooks/               # Custom React hooks
+        ├── pages/               # Route pages
+        ├── providers/           # Context providers
+        ├── styles/              # Global styles
+        └── types/               # TypeScript type definitions
 ```
 
-## 🔄 Development Workflow
+## 🏗️ Architecture Overview
 
-### Code Quality
+### Monorepo Structure
 
-The project enforces code quality through:
+The project uses npm workspaces to manage a monorepo with two main packages:
 
-- **lint-staged**: Runs linting and formatting on staged files
-- **TypeScript**: Strict type checking with comprehensive compiler options
-- **ESLint**: Advanced rules including type-aware linting
-- **Prettier**: Consistent code formatting
+- `backend` - Express API server with Socket.io
+- `frontend` - React SPA
 
-### Bundle Analysis
+### Backend Architecture
 
-Analyze your production bundle:
+**Layered Architecture:**
+
+1. **Routes** - Define API endpoints
+2. **Controllers** - Handle HTTP requests/responses
+3. **Services** - Contain business logic
+4. **Prisma** - Database access layer
+
+**Key Components:**
+
+- **Job Processor Service** - Simulates async job processing with progress tracking
+- **Socket.io Server** - Broadcasts real-time job updates to connected clients
+- **Auth Middleware** - Validates Clerk JWT tokens
+- **Webhook Routes** - Handle Clerk user sync webhooks
+
+### Frontend Architecture
+
+**Component Structure:**
+
+- **Providers** - Context providers for Auth, Query, Socket, User
+- **Protected Routes** - Authentication guards
+- **API Layer** - Centralized API client functions
+- **Real-time Updates** - Socket.io client listens for job updates
+
+**Data Flow:**
+
+1. User creates a job via form
+2. API request sent to backend
+3. Job stored in database with PENDING status
+4. Job processor starts asynchronous processing
+5. Progress updates broadcast via Socket.io
+6. Frontend receives updates and re-renders in real-time
+
+## 📋 Prerequisites
+
+- **Node.js** >= 18.0.0 (check `.nvmrc`)
+- **PostgreSQL** database
+- **Clerk Account** - For authentication ([clerk.com](https://clerk.com))
+
+## 🛠️ Setup Instructions
+
+### 1. Clone the Repository
 
 ```bash
-# The bundle analyzer is integrated into Vite config
-# Build in analyze mode to generate bundle report
-npm run build -- --mode analyze
+git clone <repository-url>
+cd laguna-task
 ```
 
-## 🎯 What's Included vs. What's Not
+### 2. Install Dependencies
 
-### ✅ Included
+Install all dependencies for both backend and frontend:
 
-- Essential development tools and configurations
-- Error handling and debugging setup
-- Testing infrastructure with mocking
-- TypeScript configuration optimized for React
-- Build optimization and analysis tools
-- Environment variable management
+```bash
+npm install
+```
 
-### ❌ Not Included (Intentionally Flexible)
+### 3. Environment Configuration
 
-- Specific UI component libraries
-- State management solutions (Redux, Zustand, etc.)
-- CSS frameworks (Tailwind, Material-UI, etc.)
-- Additional testing libraries (Playwright, Cypress)
-- Deployment configurations
-- Database or backend integrations
+#### Backend Environment Variables
 
-This keeps the boilerplate flexible for various project requirements while providing a solid foundation.
+Create a `.env` file in the `backend/` directory:
 
-## 🤝 Usage Tips
+```env
+# Server Configuration
+PORT=4000
+NODE_ENV=development
 
-1. **Start Clean**: Remove unused folders in `src/components/`, `src/pages/`, etc.
-2. **Environment Setup**: Configure `.env` file for your specific needs
-3. **Error Boundaries**: Wrap route components with the ErrorBoundary for better UX
-4. **Type Safety**: Leverage the strict TypeScript configuration for better code quality
+# Database
+DATABASE_URL="postgresql://username:password@localhost:5432/laguna_task?schema=public"
+
+# Clerk Authentication
+CLERK_SECRET_KEY=sk_test_xxxxxxxxxxxxx
+CLERK_WEBHOOK_SECRET=whsec_xxxxxxxxxxxxx
+```
+
+**Important:**
+
+- Get `CLERK_SECRET_KEY` from your Clerk Dashboard → API Keys
+- Generate `CLERK_WEBHOOK_SECRET` when setting up Clerk webhooks
+
+#### Frontend Environment Variables
+
+Create a `.env` file in the `frontend/` directory (use `env.example` as template):
+
+```env
+VITE_APP_TITLE=Job Processing System
+VITE_APP_VERSION=1.0.0
+VITE_API_BASE_URL=http://localhost:4000/api
+VITE_API_TIMEOUT=10000
+VITE_CLERK_PUBLISHABLE_KEY=pk_test_xxxxxxxxxxxxx
+NODE_ENV=development
+```
+
+### 4. Database Setup
+
+```bash
+# Navigate to backend directory
+cd backend
+
+# Run Prisma migrations
+npx prisma migrate deploy
+
+# (Optional) Generate Prisma Client if not already generated
+npx prisma generate
+```
+
+### 5. Configure Clerk Webhooks
+
+Set up a webhook endpoint in your Clerk Dashboard:
+
+- **Endpoint URL:** `http://your-domain/api/webhooks/clerk`
+- **Events:** Subscribe to `user.created`, `user.updated`, `user.deleted`
+- **Copy the webhook secret** and add it to your backend `.env`
+
+## 🚀 Running the Application
+
+### Development Mode
+
+**Run both frontend and backend concurrently:**
+
+```bash
+npm run dev
+```
+
+**Or run individually:**
+
+```bash
+# Backend only (runs on port 4000)
+npm run dev:backend
+
+# Frontend only (runs on port 5173)
+npm run dev:frontend
+```
+
+### Production Build
+
+```bash
+# Build both packages
+npm run build
+
+# Start backend production server
+cd backend
+npm start
+```
+
+### Access the Application
+
+- **Frontend:** http://localhost:5173
+- **Backend API:** http://localhost:4000/api
+- **Socket.io:** ws://localhost:4000
+
+## 🔑 Key Features
+
+### Authentication
+
+- User registration and login via Clerk
+- JWT-based authentication middleware
+- Protected routes on frontend
+- Webhook sync for user data
+
+### Job Management
+
+- Create jobs (authenticated users only)
+- View all jobs with real-time status
+- Progress tracking (0-100%)
+- Job states: PENDING → RUNNING → COMPLETED/FAILED
+
+### Real-time Updates
+
+- Socket.io bidirectional communication
+- Live job progress updates
+- Team-based job filtering (if teamId present)
+- Automatic reconnection handling
+
+### Database
+
+- PostgreSQL with Prisma ORM
+- User, Job, and Team models
+- Foreign key relationships
+- Automatic timestamps
+
+## ⚠️ Important Points
+
+### 1. Prisma Client Generation Path
+
+The Prisma client is generated to `backend/src/generated/prisma/` instead of the default `node_modules/@prisma/client`. Ensure imports reference the correct path:
+
+```typescript
+import { PrismaClient } from "../generated/prisma/index.js"
+```
+
+### 2. Module System
+
+Both backend and frontend use **ES Modules** (`"type": "module"`). Always use `.js` extensions in imports:
+
+```typescript
+import { jobService } from "./services/job.service.js"
+```
+
+### 3. Clerk Authentication
+
+- Backend validates JWT tokens using `@clerk/backend`
+- Frontend uses `@clerk/clerk-react` with provider wrapper
+- Webhook secret is **required** for production user sync
+
+### 4. Socket.io Connection
+
+- Socket connection established when user accesses dashboard
+- Automatically reconnects on connection loss
+- Events emitted: `job:updated`, `team:{teamId}:job:updated`
+
+### 5. Job Processing Simulation
+
+The current job processor **simulates** async work with random delays (10-60 seconds) and 20% failure rate. Replace `JobProcessor.processJob()` with actual business logic.
+
+### 6. CORS Configuration
+
+Backend CORS is open by default. For production, restrict origins:
+
+```typescript
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL || "http://localhost:5173"
+  })
+)
+```
+
+### 7. Database Migrations
+
+Always run migrations before starting the backend:
+
+```bash
+cd backend
+npx prisma migrate deploy
+```
+
+### 8. Port Configuration
+
+- Backend default: **4000** (configurable via `PORT` env var)
+- Frontend default: **5173** (Vite default)
+- Ensure frontend `VITE_API_BASE_URL` matches backend port
+
+### 9. Security Headers
+
+The backend uses Helmet for security headers. CSP is configured for development. Adjust for production:
+
+```typescript
+contentSecurityPolicy: {
+  directives: {
+    defaultSrc: ["'self'"],
+    connectSrc: ["'self'", "https://your-api-domain.com"]
+  }
+}
+```
+
+### 10. TypeScript Configuration
+
+Both packages use TypeScript with strict mode. Generated files are excluded from version control but must be generated locally.
+
+## 🧪 Testing
+
+```bash
+# Frontend tests
+cd frontend
+npm test
+```
+
+## 📝 Available Scripts
+
+### Root Level
+
+- `npm run dev` - Run both frontend and backend
+- `npm run build` - Build both packages
+- `npm run dev:frontend` - Frontend only
+- `npm run dev:backend` - Backend only
+
+### Backend
+
+- `npm run dev` - Watch mode with tsx
+- `npm run build` - Compile TypeScript
+- `npm start` - Run compiled code
+
+### Frontend
+
+- `npm run dev` - Vite dev server
+- `npm run build` - Production build
+- `npm run lint` - Run ESLint
+- `npm run test` - Run Jest tests
+- `npm run preview` - Preview production build
+
+## 🤝 Contributing
+
+1. Create a feature branch
+2. Make your changes
+3. Run linting and tests
+4. Submit a pull request
 
 ## 📄 License
 
-This project is licensed under the MIT License.
+[Add your license here]
+
+---
+
+**Need Help?** Check the code comments or review the Prisma schema for database structure details.
